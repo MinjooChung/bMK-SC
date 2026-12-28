@@ -10,6 +10,20 @@ $html = @'
 <style>
 *{box-sizing:border-box}
 body{margin:20px 26px;background:#fff;color:#111;font-family:"Malgun Gothic","Segoe UI",Arial,sans-serif;font-size:14px}
+.charts{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin:0 0 16px}
+.chart-card{border:1px solid #cbd2dc;border-radius:8px;background:#f8fafc;padding:12px 14px}
+.chart-card h3{margin:0 0 10px;font-size:14px}
+.bar-chart{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:72px 1fr 88px;align-items:center;gap:8px;font-size:12px}
+.bar-track{height:22px;border-radius:4px;background:#e8edf5;overflow:hidden;position:relative}
+.bar-track:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed #9aa4b5}
+.bar-budget,.bar-forecast{height:50%;font-size:11px;color:#fff;display:flex;align-items:center;padding-left:5px;min-width:2px}
+.bar-budget{background:#233a94}.bar-forecast{background:#dc3bb3;margin-top:1px}
+.bar-amount{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+.progress-row{display:grid;grid-template-columns:84px 1fr 48px;align-items:center;gap:8px;margin:8px 0;font-size:12px}
+.progress-track{height:18px;border-radius:4px;background:#edf0f5;overflow:hidden}
+.progress-fill{height:100%;background:#233a94}.progress-fill.bad{background:#dc3bb3}
+.progress-pct{text-align:right;font-weight:800}
 .report{min-width:1420px;max-width:1800px;margin:0 auto}
 .business-title{font-size:18px;font-weight:800;font-style:italic;margin:12px 0 7px;color:#111}
 .table-wrap{overflow-x:auto}
@@ -34,6 +48,25 @@ td.label{font-weight:800;text-align:left}
 </head>
 <body>
 <main class="report">
+
+<div class="charts">
+<section class="chart-card">
+<h3>2026 Budget vs Sales Projection</h3>
+<div class="bar-chart">
+<div class="bar-row"><b>Clinical E</b><div class="bar-track"><div class="bar-budget" style="width:100%">5.337B</div><div class="bar-forecast" style="width:84.9%">4.532B</div></div><div class="bar-amount">84.9%</div></div>
+<div class="bar-row"><b>Clinical R</b><div class="bar-track"><div class="bar-budget" style="width:100%">62.833B</div><div class="bar-forecast" style="width:113.0%">71.035B</div></div><div class="bar-amount">113.0%</div></div>
+<div class="bar-row"><b>Industrial E</b><div class="bar-track"><div class="bar-budget" style="width:100%">3.790B</div><div class="bar-forecast" style="width:69.8%">2.644B</div></div><div class="bar-amount">69.8%</div></div>
+<div class="bar-row"><b>Industrial R</b><div class="bar-track"><div class="bar-budget" style="width:100%">17.115B</div><div class="bar-forecast" style="width:89.3%">15.283B</div></div><div class="bar-amount">89.3%</div></div>
+</div>
+</section>
+<section class="chart-card">
+<h3>2026 달성률 / 예상 달성률</h3>
+<div class="progress-row"><b>Clinical</b><div class="progress-track"><div class="progress-fill" style="width:100%"></div></div><div class="progress-pct">110.8%</div></div>
+<div class="progress-row"><b>Industrial</b><div class="progress-track"><div class="progress-fill bad" style="width:87.3%"></div></div><div class="progress-pct">87.3%</div></div>
+<div class="progress-row"><b>Industrial Eq.</b><div class="progress-track"><div class="progress-fill bad" style="width:69.8%"></div></div><div class="progress-pct">69.8%</div></div>
+<div class="progress-row"><b>Industrial Svc.</b><div class="progress-track"><div class="progress-fill" style="width:100%"></div></div><div class="progress-pct">119.3%</div></div>
+</section>
+</div>
 
 <h2 class="business-title">bioMerieux Korea_Clinical</h2>
 <div class="table-wrap">
