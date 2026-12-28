@@ -1,4 +1,4 @@
-$output = 'C:\Users\16001578\Downloads\2026 IND sell in forecast_variance.html'
+﻿$output = 'C:\Users\16001578\Downloads\2026 IND sell in forecast_variance.html'
 
 $html = @'
 <!doctype html>
@@ -24,6 +24,20 @@ body{margin:20px 26px;background:#fff;color:#111;font-family:"Malgun Gothic","Se
 .progress-track{height:18px;border-radius:4px;background:#edf0f5;overflow:hidden}
 .progress-fill{height:100%;background:#233a94}.progress-fill.bad{background:#dc3bb3}
 .progress-pct{text-align:right;font-weight:800}
+.automation{margin:0 0 18px;border:1px solid #cbd2dc;border-radius:8px;background:#fbfcff;padding:14px 16px}
+.automation h3{margin:0 0 10px;font-size:15px}
+.automation-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:16px}
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.workflow-step{position:relative;border:1px solid #d7dde7;border-radius:7px;background:#fff;padding:10px 10px 9px;min-height:82px}
+.workflow-step:not(:last-child):after{content:"›";position:absolute;right:-9px;top:27px;width:12px;height:20px;text-align:center;color:#233a94;font-size:22px;font-weight:800;z-index:1}
+.workflow-step b{display:block;margin-bottom:5px;color:#233a94;font-size:12px}
+.workflow-step span{display:block;font-size:11px;line-height:1.45}
+.impact-chart{display:flex;flex-direction:column;gap:8px}
+.impact-row{display:grid;grid-template-columns:68px 1fr 42px;align-items:center;gap:7px;font-size:11px}
+.impact-track{height:16px;border-radius:4px;background:#edf0f5;overflow:hidden}
+.impact-manual,.impact-auto{height:100%;background:#7b8494}
+.impact-auto{background:#233a94}
+.impact-value{text-align:right;font-weight:800}
 .report{min-width:1420px;max-width:1800px;margin:0 auto}
 .business-title{font-size:18px;font-weight:800;font-style:italic;margin:12px 0 7px;color:#111}
 .table-wrap{overflow-x:auto}
@@ -43,7 +57,7 @@ td.label{font-weight:800;text-align:left}
 .gap td{height:34px}
 .negative{color:#c43f3f!important;font-weight:800}
 .no-border td{border-left:0;border-right:0}
-@media(max-width:900px){body{margin:8px}.report{overflow-x:auto}}
+@media(max-width:900px){body{margin:8px}.report{overflow-x:auto}.automation-grid{grid-template-columns:1fr}.workflow{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -67,6 +81,25 @@ td.label{font-weight:800;text-align:left}
 <div class="progress-row"><b>Industrial Svc.</b><div class="progress-track"><div class="progress-fill" style="width:100%"></div></div><div class="progress-pct">119.3%</div></div>
 </section>
 </div>
+
+<section class="automation">
+<h3>업무 자동화 제안 - 월간 Sell-in Forecast 업데이트</h3>
+<div class="automation-grid">
+<div class="workflow">
+<div class="workflow-step"><b>1. 자료 수집</b><span>Excel / ERP 원본을 지정 폴더에서 자동 수집</span></div>
+<div class="workflow-step"><b>2. 정제 및 검증</b><span>계정·사업부 매핑과 누락·중복 값을 자동 점검</span></div>
+<div class="workflow-step"><b>3. 대시보드 생성</b><span>월별 버전 생성 후 Budget 대비 결과와 GAP 계산</span></div>
+<div class="workflow-step"><b>4. 공유 및 알림</b><span>HTML 리포트 공유와 예외 항목을 담당자에게 알림</span></div>
+</div>
+<div class="impact-chart">
+<b style="font-size:12px">월간 반복업무 추정 소요시간</b>
+<div class="impact-row"><b>자료 수집</b><div class="impact-track"><div class="impact-manual" style="width:100%"></div></div><div class="impact-value">8h</div></div>
+<div class="impact-row"><b>데이터 검증</b><div class="impact-track"><div class="impact-manual" style="width:62.5%"></div></div><div class="impact-value">5h</div></div>
+<div class="impact-row"><b>리포트 생성</b><div class="impact-track"><div class="impact-auto" style="width:31.25%"></div></div><div class="impact-value">2.5h</div></div>
+<div class="impact-row"><b>예상 절감</b><div class="impact-track"><div class="impact-auto" style="width:78%"></div></div><div class="impact-value">~50%</div></div>
+</div>
+</div>
+</section>
 
 <h2 class="business-title">bioMerieux Korea_Clinical</h2>
 <div class="table-wrap">
